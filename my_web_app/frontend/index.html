@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSpeek AI - ChatGPT Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i> New chat
+                </button>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="conversation-list" id="conversationList">
+                <!-- Conversations will be loaded here -->
+                <div class="conversation-item active" data-id="default">
+                    <i class="fas fa-message"></i>
+                    <span>Welcome Chat</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                    <span class="username">User</span>
+                </div>
+                <button class="settings-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-chat">
+            <!-- Connection Status -->
+            <div id="connectionStatus" class="connection-status hidden">
+                <div class="status-content">
+                    <i class="fas fa-wifi"></i>
+                    <span>Connecting to server...</span>
+                </div>
+            </div>
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="chat-title">
+                    <h1>DeepSpeek AI</h1>
+                    <div class="model-info">
+                        <span class="model-badge" id="modelBadge">Mistral DevStral</span>
+                        <span class="online-status" id="onlineStatus"><i class="fas fa-circle"></i> Connecting...</span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn" title="Clear Chat" id="clearChatBtn">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="action-btn" title="Test Connection" id="testBtn">
+                        <i class="fas fa-bolt"></i>
+                    </button>
+                    <button class="action-btn" title="Export Chat" id="exportBtn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome screen will be loaded here -->
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Message DeepSpeek AI..." 
+                        rows="1"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="attach-btn" title="Attach files" id="attachBtn">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button class="send-btn" id="sendBtn" title="Send message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-footer">
+                    <p>DeepSpeek AI can make mistakes. Consider checking important information.</p>
+                    <div class="quick-actions">
+                        <button class="quick-btn" id="regenerateBtn">
+                            <i class="fas fa-redo"></i> Regenerate
+                        </button>
+                        <button class="quick-btn" id="stopBtn" disabled>
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <h4>Backend Server</h4>
+                        <input type="text" id="serverUrl" value="http://localhost:5000" placeholder="Backend URL">
+                    </div>
+                    <div class="setting-group">
+                        <h4>API Model</h4>
+                        <select id="modelSelect">
+                            <option value="mistralai/devstral-2512:free">Mistral DevStral (Free)</option>
+                            <option value="google/gemini-pro:free">Google Gemini Pro (Free)</option>
+                            <option value="openai/gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                            <option value="anthropic/claude-2">Claude 2</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <h4>Response Settings</h4>
+                        <div class="slider-container">
+                            <label>Temperature: <span id="temperatureValue">0.7</span></label>
+                            <input type="range" id="temperatureSlider" min="0" max="1" step="0.1" value="0.7">
+                        </div>
+                        <div class="slider-container">
+                            <label>Max Tokens: <span id="tokensValue">1000</span></label>
+                            <input type="range" id="tokensSlider" min="100" max="4000" step="100" value="1000">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="resetSettings">Reset</button>
+                    <button class="btn btn-primary" id="saveSettings">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
